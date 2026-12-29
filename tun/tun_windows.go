@@ -84,7 +84,7 @@ func CreateTUNWithRequestedGUID(ifname string, requestedGUID *windows.GUID, mtu 
 		forcedMTU: forcedMTU,
 	}
 
-	tun.session, err = wt.StartSession(0x800000) // Ring capacity, 8 MiB
+	tun.session, err = wt.StartSession(0x4000000) // Ring capacity, 64 MiB (WINTUN_MAX_RING_CAPACITY)
 	if err != nil {
 		tun.wt.Close()
 		close(tun.events)
